@@ -63,7 +63,7 @@ export default function HeroSection({ onOpenResume }) {
           </div>
 
           <div className="lg:col-span-4">
-            <div className="relative mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-800 bg-[#0B111C] p-3 shadow-2xl shadow-black/50">
+            <div className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-slate-800 bg-[#0B111C] p-3 shadow-2xl shadow-black/50">
               <div className="overflow-hidden rounded-xl border border-slate-800/80 bg-black">
                 <img
                   src={PROFILE.portrait}
@@ -71,12 +71,12 @@ export default function HeroSection({ onOpenResume }) {
                   className="aspect-[4/3] w-full object-cover object-top"
                 />
               </div>
-              <div className="mt-3 flex items-center justify-between px-1">
-                <div>
+              <div className="mt-3 flex items-center justify-between gap-2 px-1">
+                <div className="min-w-0">
                   <div className="text-sm font-semibold text-white">{PROFILE.name}</div>
                   <div className="text-xs text-slate-400">{PROFILE.location}</div>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
                   <Terminal className="h-3 w-3" />
                   Dual 5060 Ti Lab
                 </span>
