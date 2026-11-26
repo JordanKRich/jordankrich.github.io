@@ -148,11 +148,11 @@ export default function WorkSection({ activeArea, onOpenArea, onCloseArea, onOpe
                         onClick={() => onOpenFigure(fig)}
                         className="group overflow-hidden rounded-lg border border-slate-200 bg-white text-left hover:border-[#1B5E7A] transition-colors cursor-pointer"
                       >
-                        <div className="relative aspect-[16/10] overflow-hidden bg-white border-b border-slate-100">
+                        <div className="relative aspect-[16/10] overflow-hidden bg-white border-b border-slate-100 p-1">
                           <img
                             src={fig.src}
                             alt={fig.caption}
-                            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                           />
                           <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-[#132938]/85 px-2 py-1 text-[11px] font-medium text-white">
                             <Expand className="h-3 w-3" />

@@ -5,8 +5,8 @@ export default function ExperienceSection() {
   return (
     <section id="experience" className="bg-[#F6F7F9] border-b border-slate-200 py-14 sm:py-20">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid gap-10 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-7">
             <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1B5E7A]">
               Experience
             </div>
@@ -37,7 +37,7 @@ export default function ExperienceSection() {
             </div>
           </div>
 
-          <aside className="lg:col-span-5">
+          <aside className="md:col-span-5">
             <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-7">
               <div>
                 <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1B5E7A]">
