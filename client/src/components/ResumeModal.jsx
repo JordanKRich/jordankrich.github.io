@@ -7,15 +7,19 @@ export default function ResumeModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6 print:static print:bg-white print:p-0"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6 print:static print:bg-white print:p-0"
       role="dialog"
       aria-modal="true"
-      aria-label="Updated Resume Preview"
+      aria-label="Jordan Richardson Resume"
+      onClick={onClose}
     >
-      <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-white text-slate-900 shadow-2xl print-only-resume">
-        <div className="no-print flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3">
+      <div
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 shadow-2xl print-only-resume"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="no-print flex items-center justify-between border-b border-slate-200 bg-[#F6F7F9] px-5 py-3">
           <div>
-            <div className="text-sm font-bold text-slate-900">Updated Research &amp; Systems Resume</div>
+            <div className="text-sm font-bold text-[#132938]">Jordan Richardson — Resume</div>
             <div className="text-xs text-slate-500">
               Use Print / Save as PDF for clean 1-page export
             </div>
@@ -24,7 +28,7 @@ export default function ResumeModal({ open, onClose }) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#132938] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1E3D52] cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               Print / Save PDF
@@ -33,7 +37,7 @@ export default function ResumeModal({ open, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close resume modal"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-200 cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-600 hover:text-slate-900 cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -41,11 +45,11 @@ export default function ResumeModal({ open, onClose }) {
         </div>
 
         <div className="overflow-y-auto p-6 sm:p-8 print:overflow-visible print:p-0">
-          <div className="border-b-2 border-slate-900 pb-3">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+          <div className="border-b-2 border-[#132938] pb-3">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#132938]">
               {UPDATED_RESUME.header.name}
             </h2>
-            <div className="mt-0.5 text-xs font-bold tracking-wide text-cyan-800">
+            <div className="mt-0.5 text-xs font-bold tracking-wide text-[#1B5E7A]">
               {UPDATED_RESUME.header.title}
             </div>
             <div className="mt-1 text-[11px] text-slate-600">{UPDATED_RESUME.header.meta}</div>
@@ -54,8 +58,8 @@ export default function ResumeModal({ open, onClose }) {
           <p className="mt-3 text-xs leading-relaxed text-slate-700">{UPDATED_RESUME.summary}</p>
 
           <div className="mt-4">
-            <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">
-              AI Research &amp; ML Systems Highlights
+            <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
+              Selected AI &amp; ML Systems Work
             </h3>
             <div className="mt-2 space-y-2.5">
               {UPDATED_RESUME.researchHighlights.map((item) => (
@@ -72,7 +76,7 @@ export default function ResumeModal({ open, onClose }) {
           </div>
 
           <div className="mt-4">
-            <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
               Professional Experience
             </h3>
             <div className="mt-2 space-y-2.5">
@@ -96,7 +100,7 @@ export default function ResumeModal({ open, onClose }) {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">
+              <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
                 Technical Skills
               </h3>
               <div className="mt-1.5 space-y-1 text-[11px] text-slate-700">
@@ -110,7 +114,7 @@ export default function ResumeModal({ open, onClose }) {
             </div>
 
             <div>
-              <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">
+              <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
                 Education &amp; Additional Projects
               </h3>
               <div className="mt-1.5 space-y-1 text-[11px] text-slate-700">

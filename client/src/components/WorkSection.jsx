@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, CheckCircle2, Expand, X } from 'lucide-react';
-import { ADDITIONAL_PROJECTS, WORK_AREAS } from '../data/portfolioData';
+import { ADDITIONAL_PROJECTS, PRINCIPLES, WORK_AREAS } from '../data/portfolioData';
 
 export default function WorkSection({ activeArea, onOpenArea, onCloseArea, onOpenFigure }) {
   return (
@@ -16,7 +16,7 @@ export default function WorkSection({ activeArea, onOpenArea, onCloseArea, onOpe
             </h2>
           </div>
           <p className="max-w-sm text-xs leading-relaxed text-slate-500">
-            Four core areas with high-level summaries upfront. Open any entry for technical metrics and figures.
+            Four core areas with high-level outcomes upfront. Open any entry for methodology, metrics, and figures.
           </p>
         </div>
 
@@ -60,10 +60,10 @@ export default function WorkSection({ activeArea, onOpenArea, onCloseArea, onOpe
                   <button
                     type="button"
                     onClick={() => onOpenArea(area)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B5E7A] hover:text-[#132938] transition-colors cursor-pointer"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#132938] hover:border-[#132938] hover:bg-[#F6F7F9] transition-colors cursor-pointer"
                   >
                     Read technical details
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#1B5E7A]" />
                   </button>
                 </div>
               </div>
@@ -72,6 +72,20 @@ export default function WorkSection({ activeArea, onOpenArea, onCloseArea, onOpe
         </div>
 
         <div className="mt-4 border-t border-slate-200 pt-8">
+          <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1B5E7A]">
+            Engineering Approach
+          </div>
+          <div className="mt-4 grid gap-5 sm:grid-cols-3">
+            {PRINCIPLES.map((p) => (
+              <div key={p.title} className="border-l-2 border-slate-200 pl-3.5">
+                <div className="text-sm font-semibold text-[#132938]">{p.title}</div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">{p.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-slate-200 pt-8">
           <div className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
             Earlier &amp; Supporting Projects
           </div>

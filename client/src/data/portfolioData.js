@@ -18,58 +18,76 @@ export const PROFILE = {
   portrait: portraitImg,
 };
 
+export const PRINCIPLES = [
+  {
+    title: 'Matched Baselines & Parity First',
+    detail:
+      'Every kernel, distributed optimizer, and precision change is checked for numerical parity and benchmarked against same-hardware, same-precision baselines.',
+  },
+  {
+    title: 'Pre-Registered Ablations',
+    detail:
+      'Multi-seed pass/fail criteria are locked before confirmation runs—ideas that lose on wall-clock time or held-out probes are dropped and documented.',
+  },
+  {
+    title: 'End-to-End Execution',
+    detail:
+      'Bridging low-level ML experiments and automated evaluations to real software: production containers, desktop/mobile apps, and compiler-verified workflows.',
+  },
+];
+
 export const WORK_AREAS = [
   {
-    id: 'pretraining-continual-lab',
-    tag: 'AI Research & Evals',
+    id: 'pretraining-continual-learning',
+    tag: 'ML Systems & Research',
     title: 'LLM Pretraining Efficiency & Continual Learning',
     summary:
-      'Independent multi-phase experiments exploring faster optimizer/attention architectures and teaching language models new facts permanently without catastrophic forgetting or the Reversal Curse.',
+      'Multi-seed pretraining and continual-learning experiments exploring how optimizer choice, attention structure, and data rewriting affect wall-clock convergence, associative recall, and factual retention.',
     keyTakeaway:
-      'Combined distributed Muon, FP8 + torch.compile, and bidirectional declarative training to speed up pretraining and improve closed-book factual recall while ruling out methods that fail multi-seed checks.',
-    stack: ['PyTorch 2.11', 'Triton 3.6', 'torchao FP8', 'torch.compile', 'Sync-DP / FSDP / DiLoCo'],
+      'Matched-precision 2-GPU benchmarks yielded 1.5×–2.0× faster FineWeb-Edu convergence (162M–360M), 3.9×–4.8× higher associative KV recall, and +74.5% relative closed-book NQ recall from bidirectional declarative rewriting—while rejecting looped depth after 5-seed evaluation.',
+    stack: ['PyTorch 2.11', 'Triton', 'torchao FP8', 'torch.compile', 'Sync-DP / FSDP / DiLoCo'],
     details: {
       overview:
-        'Built an end-to-end experimental pipeline across 10 research phases on FineWeb-Edu and continual-learning benchmarks (Natural Questions, TOFU, WikiText-2), gating every change on numerical parity and equal wall-clock time.',
+        'Built a reproducible PyTorch training and evaluation harness over a 500M-token zero-wraparound FineWeb-Edu dataset and continual-learning benchmarks (Natural Questions, TOFU, WikiText-2). All experiments enforce strict autoregressive causality, zero multi-rank drift, and clean BF16 master-weight evaluation.',
       highlights: [
-        'Distributed Sharded Muon: Sharded Newton-Schulz orthogonalization across 2 GPUs via dist.all_gather_into_tensor with 0.000e+00 10-step weight parity and +10.7%–15.8% throughput gains.',
-        'Attention & Memory Isolation: Verified Child-Attn (Offset-V + cuDNN log Z + v0 residual) boosts 2,048-probe associative KV recall by 3.90×–4.77× in a controlled 120M-token 2×2 grid.',
-        'Continual Consolidation (Bridge 7 & C3c): Bidirectional declarative rewriting (V2_reverse + V5_predicative, zero Q/A templates) lifted closed-book NQ accuracy +74.5% inside a 50/50 FineWeb-Edu stream; gentle elastic KL maintained 97.7%–100% forward and 100% reverse recall across 128 sequential facts.',
-        'Empirical Falsification & Audits: Pre-registered 5-seed testing (Track 10D) rejected 12×2 depth looping for losing 5/5 KV seeds and costing 1.43× time; Track 10B tuned 1.03B ZeRO-2 FSDP (8.79k tok/s) against a verified baseline.',
+        'Distributed Sharded Muon: Sharded Newton-Schulz orthogonalization across 2 GPUs via all-gather, achieving 0.000e+00 10-step isolated weight parity and +10.7%–15.8% end-to-end throughput gains while beating AdamW by -0.122 FineWeb-Edu CE at 360M scale.',
+        '2×2 Architecture Isolation (120M Tokens): Separated optimizer, embedding-rank, and attention effects cleanly—confirming offset-key + value-residual + cuDNN log-Z attention boosts 2,048-probe associative KV recall 3.90× (12L) to 4.77× (24L), while attributing a +0.052–0.057 CE tradeoff to rank-256 bottleneck embeddings.',
+        'Continual Learning & Reversal-Curse Mitigation: Bidirectional declarative rewriting (zero Q/A templates) inside a 50/50 FineWeb-Edu continual-pretraining mix on Qwen2.5-1.5B raised closed-book Natural Questions recall from 15.0% to 26.2% (+74.5% relative, 3/3 seeds). On controlled 128-fact waves, elastic KL anchoring held 98%–100% forward/reverse recall within <= +0.03 perplexity drift.',
+        'Documented Negative Findings & Baseline Audits: A pre-registered 5-seed paired study rejected 12×2 weight-tied depth looping (0/5 seeds won on 2,048-probe KV recall; 1.43× wall-clock cost). Tuning gradient-accumulation no_sync() and ZeRO-2 FP8 FSDP at 1.03B lifted dense FSDP from 2.99k to 8.79k tok/s, narrowing looped throughput advantage to 1.13× while retaining -6.25 GiB VRAM headroom.',
       ],
       figures: [
         {
           src: figPhase10Isolation,
-          caption: 'Phase 10 5-seed looping rejection (10D), 2×2 architecture isolation (10E/10F), and 2,048-probe KV audit.',
+          caption: '5-seed paired looping rejection (top), 2×2 architecture isolation at 120M tokens (bottom-left), and 2,048-probe KV confidence intervals (bottom-right).',
         },
         {
           src: figPhase10Systems,
-          caption: '2-GPU sharded Newton-Schulz speedup (10A), tuned 1.03B FSDP audit (10B), and symmetric LR sweep (10C).',
+          caption: '2-GPU sharded Newton-Schulz speedup (top), tuned 1.03B ZeRO-2 FSDP comparison (bottom-left), and symmetric Muon LR sweep (bottom-right).',
         },
         {
           src: figBridge7Continual,
-          caption: 'Bridge 7 bidirectional declarative pretraining on Qwen2.5-1.5B Natural Questions across 3 seeds.',
+          caption: 'Bidirectional declarative rewriting vs. raw continual pretraining on Qwen2.5-1.5B Natural Questions across 3 confirmation seeds.',
         },
       ],
     },
   },
   {
-    id: 'cuda-model-compression',
-    tag: 'CUDA & Inference',
-    title: 'Custom CUDA Kernels & Large-Model Compression',
+    id: 'gpu-kernels-compression',
+    tag: 'GPU Tooling & Inference',
+    title: 'Custom CUDA/PTX Kernels & Model Compression Studies',
     summary:
-      'Native CUDA C++ microkernels, PTX tiled cross-entropy, and layer-wise SVD / byte-vocabulary compression designed to train and run 12B–27B models smoothly within tight GPU memory budgets.',
+      'Low-level memory optimization for training and local inference—from tiled PTX cross-entropy and standalone CUDA C++ kernels to layer-sensitivity profiling of 12B-parameter models.',
     keyTakeaway:
-      'Eliminated memory-bandwidth and VRAM bottlenecks—accelerating recurrent DeltaNet scans 72.88×, halving 125M training VRAM, and running compressed Gemma 4 12B & Qwen 3.8 27B locally.',
-    stack: ['CUDA C++', 'PTX Assembly', 'nvcc', 'llama.cpp / GGUF', 'SVD & Haar Wavelets'],
+      'Cut 125M training VRAM in half via tiled PTX cross-entropy (preventing host-RAM thrash for 3.48× throughput), built parity-verified CUDA C++ microkernels, and mapped compressible vs. anchor layers across Gemma 4 12B.',
+    stack: ['CUDA C++', 'PTX', 'nvcc', 'PyTorch Autograd', 'llama.cpp / GGUF', 'SVD'],
     details: {
       overview:
-        'Targeted DRAM roundtrips, shared-memory limits, and large-vocabulary logit allocations across both PyTorch training loops and llama.cpp local GGUF inference.',
+        'Focused on eliminating intermediate memory allocations during training and understanding where low-rank factorization succeeds or fails on real pretrained weights.',
       highlights: [
-        'Three Native CUDA Microkernels (ctypes dispatch): deltanet_warp_scan.cu (74.2 KB dynamic SMEM double-buffered scan, 72.88× speedup at 0.3333 ms, 0.99999994 cosine), cortical_block_gather.cu (3.99×, 128B coalesced sparse SwiGLU), and fused_layernorm_probe.cu (2.99×).',
-        'FP8 & Chunked Cross-Entropy: ChunkedLinearPTXCE avoids [N, V] logit/softmax materialization (0.000001 loss diff), cutting 125M B=16 VRAM from 17.3 → 8.7 GiB for 3.48× throughput.',
-        'Gemma 4 12B Sensitivity Map & Alt-SVD: Mapped all 48 layers, identifying Layer 8 (thought-tag routing) and Layer 10 (turn boundary) as critical anchors; shipped Gemma4-12B-L4-6-alt-r512.gguf (7.28 GB) at 208–406 tok/s prompt eval and 41.4 tok/s decode with zero reasoning degradation.',
-        'CBC Zero-Vocab & Qwen 3.8 27B: Replaced a 1.006B-param embedding table via byte-contextualization (1,920 MB → 2.62 MB, 99.86% cut) and designed Qwen 3.8 27B hybrid SSM-Attention compression (Wavelet Haar KV + speculative tree DAGs).',
+        'Tiled PTX Cross-Entropy (ChunkedLinearPTXCE): Eliminated full [N, V] logit and softmax tensor materialization with exact gradient parity (1e-6 loss diff vs F.cross_entropy), cutting 125M (B=16) VRAM from 17.3 to 8.7 GiB (3.48× faster by preventing VRAM spillover) and 355M checkpointed VRAM from 12.9 to 4.6 GiB.',
+        'FP8 GEMM Crossover & Training Stack: Built fused PTX FP8 dual-amax transpose kernels and measured the exact width crossover—narrow W=384 layers ran slower than BF16 (0.92×), flipping to +15%–21% real throughput gains at W >= 768 (125M–355M), combining with graphed Muon and progressive depth for 2.05× faster wall-clock convergence on 125M-arch confirmation seeds.',
+        'Standalone CUDA C++ Microkernels: Compiled pure-CUDA shared libraries via nvcc + ctypes data_ptr() dispatch (avoiding Windows PyTorch C++ template compiler crashes), including a 74.2 KB dynamic-SMEM double-buffered DeltaNet scan, a register-fused LayerNorm+projection kernel (2.99× vs eager PyTorch), and a coalesced block-sparse SwiGLU gather kernel (3.99×), all verified to >= 0.9999999 cosine parity.',
+        'Gemma 4 12B Layer Sensitivity & SVD Probes: Mapped singular spectra across all 48 layers—finding that static sparse residuals (W = L + S) collapsed hidden-state cosine (0.96 → 0.68) and that routing layers (L8/L10) broke when factorized zero-shot, while alternating Rank-512 SVD on early layers (L4/L6 GGUF) preserved basic prompt sanity checks and improved prompt throughput alongside single-layer GPU calibration (92 steps/s).',
       ],
       figures: [],
     },
@@ -77,39 +95,39 @@ export const WORK_AREAS = [
   {
     id: 'multimodal-local-ai',
     tag: 'Multimodal & Local AI',
-    title: 'Typst VLM Fine-Tuning & Multi-GPU Local AI Workbench',
+    title: 'Typst VLM Fine-Tuning & Local Multimodal Tooling',
     summary:
-      'Fine-tuning open-weights vision-language models (Qwen3-VL) to synthesize compilable Typst documents from images, alongside a self-hosted voice, vision, and image workstation.',
+      'Fine-tuning open-weights vision-language models (Qwen3-VL) to generate compilable Typst markup from document images, paired with compiler-grounded evaluation and self-hosted voice/vision assistants.',
     keyTakeaway:
-      'Evaluated compiled VLM document outputs against ground-truth files on held-out sets while building low-latency local voice and vision assistants.',
+      'Trained Qwen3-VL with Unsloth and QLoRA across 1,000+ Typst/PDF/image pairs, fixed text-to-vision adapter transfer, and evaluated compiled outputs against ground truth on a 200-file held-out set.',
     stack: ['Qwen3-VL (4B/8B)', 'Unsloth & QLoRA', 'Typst CLI', 'llama.cpp', 'Kokoro / Coqui XTTS'],
     details: {
       overview:
-        'Combined structured multimodal fine-tuning and automated compiler-based grading with low-latency local inference tooling.',
+        'Applied multimodal fine-tuning directly toward automated document-engine layout generation alongside practical local inference utilities.',
       highlights: [
-        'Typst Document Engine Evaluation: Fine-tuned Qwen3-VL-4B and 8B-Instruct with Unsloth + QLoRA across 1,000+ Typst source, PDF, and image sets (plus a 799-template validation suite with 0 compile failures), evaluating compiled outputs against originals on a 200-file held-out split.',
-        'Phase A→B Knowledge Transfer Fix: Resolved an isolated adapter gap by mixing text-only Typst syntax samples directly into the vision fine-tuning mixture.',
-        'Home AI Assistant & Local Workbench: Built a personal voice/vision assistant (Qwen3-VL-4B + Coqui XTTS, wake commands, custom excitement algorithm) and a multi-GPU local server routing llama.cpp chat, Diffusers pipelines, Kokoro v1.0 TTS, and ephemeral LAN mobile camera frames.',
+        'Compiler-Grounded Document Evaluation: Fine-tuned Qwen3-VL (4B and 8B-Instruct) with 4-bit QLoRA across 1,000+ paired Typst source, PDF, and rendered image sets (plus a 799-template pipeline validated at 0 compile failures with Typst CLI v0.14.2), comparing compiled outputs against original files across a separate 200-file test set.',
+        'Joint Vision + Text Data Mixing: Audited an earlier two-stage training setup where text-only LoRA weights never transferred into the VL adapter, replacing it with mixed text-syntax and vision training.',
+        'Home AI Assistant & Local Workbench: Built a personal voice/vision agent (Qwen3-VL-4B + Coqui XTTS, wake commands, custom excitement algorithm) and a multi-GPU local workspace serving llama.cpp chat, Diffusers image pipelines, Kokoro v1.0 TTS, and ephemeral LAN mobile camera input.',
       ],
       figures: [],
     },
   },
   {
     id: 'production-and-apps',
-    tag: 'Production & Apps',
-    title: 'Enterprise Systems, Cloud Expedition (iOS) & Full-Stack Apps',
+    tag: 'Production & Shipped Software',
+    title: 'Enterprise Engineering, Cloud Expedition (iOS) & Full-Stack Apps',
     summary:
-      'Production software engineering at Steel Technologies—containerization, XML document engines, ERP/MES middleware, and AI workflows—alongside shipped iOS game dev and TypeScript SaaS apps.',
+      'Full-time software engineering across enterprise automation, containerization, and industrial middleware, alongside an iOS 3D flight game in TestFlight and full-stack TypeScript apps.',
     keyTakeaway:
-      'Retired 12–15 servers via Docker migration, shipped an iOS 3D flight game to TestFlight with automated UI/physics audits, and built Next.js/PostgreSQL and Blender/Unreal pipelines.',
-    stack: ['Python', 'SQL', 'Docker', 'ServiceNow', 'Unity / C# (iOS)', 'Next.js / TypeScript', 'Blender / UE 5.8'],
+      'Migrated ~10 production apps into ~40 Docker containers (retiring 12–15 servers), shipped Cloud Expedition to iOS TestFlight with automated UI/physics audits, and built Next.js/PostgreSQL web tooling.',
+    stack: ['Python', 'SQL', 'Docker', 'ServiceNow', 'Unity / C# (iOS)', 'Next.js / TypeScript'],
     details: {
       overview:
-        'Day-to-day enterprise delivery paired with end-to-end independent software, game development, and 3D automation tooling.',
+        'Production engineering at Steel Technologies paired with end-to-end independent software and game development.',
       highlights: [
-        'Steel Technologies Production Systems: Developing a rule-driven XML document engine (SQL queries + analyst GUI), migrated ~10 apps to ~40 Docker containers (retiring 12–15 servers), built Kepware-to-ERP middleware for ML incentive tracking, led ServiceNow ESC API approvals, and built SERP API + AI lead scoring.',
-        'Cloud Expedition (iOS TestFlight): 3D Unity flight exploration game featuring custom FlightSimulation.StepAssisted physics, seamless wrapping terrain, 405 baked collectibles, and automated CLI test suites validating 390-pt UI layouts and gameplay.',
-        'AutoLead SaaS & 3D Tooling: Built a Next.js 16 + React 19 + Drizzle ORM + PostgreSQL + Better-Auth + Vercel AI SDK lead platform, plus an Unreal Engine 5.8 MetaHuman & Blender Python (bpy) procedural hair grooming pipeline.',
+        'Enterprise Systems (Steel Technologies): Developing a rule-driven XML document engine with predefined SQL queries and an analyst layout GUI; migrated ~10 apps to ~40 Docker containers retiring 12–15 servers; built Kepware-to-ERP middleware for ML equipment runtime tracking; led ServiceNow ESC workflow & API approvals; shipped SERP API + AI prospect scoring.',
+        'Cloud Expedition (iOS TestFlight): Independent 3D Unity flight game featuring custom assisted-flight kinematics, seamless wrapping world terrain, 405 baked collectibles, quests/races/ghosts, and automated Unity CLI test suites auditing 390-pt mobile UI bounds and flight physics.',
+        'AutoLead Full-Stack App: Built a Next.js 16 + React 19 + Drizzle ORM + PostgreSQL + Better-Auth + Vercel AI SDK lead discovery and scoring platform with Vitest and Recharts.',
       ],
       figures: [],
     },
@@ -118,15 +136,15 @@ export const WORK_AREAS = [
 
 export const ADDITIONAL_PROJECTS = [
   {
-    title: 'AI Lab Efficiency Registry',
-    detail: 'Structured catalog of 3,000+ math-backed VRAM, latency, and continual-learning hypotheses.',
+    title: 'UE5 MetaHuman & Blender Grooming',
+    detail: 'Procedural Blender Python (bpy) strand pipeline eliminating hairline artifacts for Unreal Engine 5.8.',
   },
   {
     title: 'TSP Solver (GA + Wisdom of Crowds)',
     detail: 'Genetic algorithm combinatorial optimizer with crowd consensus and interactive GUI.',
   },
   {
-    title: 'Real-Time Stock Ticker',
+    title: 'Real-Time Stock Display',
     detail: 'Live equity visualization built on the Alpaca streaming market data API.',
   },
   {
@@ -226,20 +244,20 @@ export const UPDATED_RESUME = {
     meta: 'Mount Washington, KY  •  502-936-4548  •  jordanrichardson36@gmail.com  •  jordankrich.github.io  •  github.com/JordanKRich',
   },
   summary:
-    'Software & Applied AI Engineer spanning ML systems (custom CUDA/PTX kernels, distributed pretraining, continual learning, VLM fine-tuning/evaluation) and production enterprise infrastructure (~40 Docker containers, XML document engines, industrial middleware).',
+    'Software & Applied AI Engineer spanning ML systems (distributed PyTorch pretraining, tiled PTX/CUDA kernels, continual learning, VLM fine-tuning/evaluation) and production enterprise infrastructure (~40 Docker containers, XML document engines, industrial middleware).',
   researchHighlights: [
     {
-      title: 'Applied ML & Pretraining Research (PyTorch 2.11, Triton 3.6, FP8, Multi-GPU)',
+      title: 'ML Pretraining & Continual Learning Systems (PyTorch 2.11, Triton, FP8, Multi-GPU)',
       bullets: [
-        'Implemented 2-GPU Sharded Newton-Schulz Muon (0.000e+00 10-step diff, +10.7%–15.8% speedup) and isolated Child-Attn architectures boosting 2,048-probe associative KV recall 3.90×–4.77×.',
-        'Validated continual weight consolidation (Bridge 7 +74.5% closed-book NQ recall; C3c 97.7%–100% recall across 128 facts) and pre-registered 5-seed ablation verdicts.',
+        'Built 2-GPU Sharded Newton-Schulz Muon (0.000e+00 10-step parity, +10.7%–15.8% throughput) and isolated attention/embedding ablations achieving 3.90×–4.77× associative KV recall across 2,048 probes while rejecting looped depth via pre-registered 5-seed testing.',
+        'Improved closed-book Natural Questions recall +74.5% relative (15.0% → 26.2%, 3/3 seeds) on Qwen2.5-1.5B inside a 50/50 FineWeb-Edu continual-pretraining mix using bidirectional declarative rewriting without Q/A templates.',
       ],
     },
     {
-      title: 'Custom CUDA Kernels, Model Compression & Multimodal Evaluation',
+      title: 'GPU Tooling & Multimodal VLM Evaluation',
       bullets: [
-        'Authored native CUDA C++ microkernels (deltanet_warp_scan.cu 72.88× at 0.333 ms, fused_layernorm_probe.cu 2.99×, cortical_block_gather.cu 3.99×) and ChunkedLinearPTXCE (3.48× at 125M B=16).',
-        'Mapped 48-layer singular spectra of Gemma 4 12B (alternating Rank-512 SVD GGUF at 208–406 tok/s prompt eval) and CBC byte-vocab compression (1,920 → 2.62 MB); fine-tuned Qwen3-VL (4B/8B) with Unsloth & QLoRA across 1,000+ Typst/PDF sets evaluated on a 200-file held-out split.',
+        'Authored tiled PTX cross-entropy (ChunkedLinearPTXCE, 1e-6 loss diff) halving 125M B=16 training VRAM (17.3 → 8.7 GiB, 3.48× throughput) alongside parity-verified CUDA C++ microkernels compiled via nvcc + ctypes.',
+        'Fine-tuned Qwen3-VL (4B/8B) with Unsloth & QLoRA across 1,000+ Typst/PDF/image sets with joint text-vision mixing, evaluating compiled outputs against originals on a held-out 200-file split.',
       ],
     },
   ],
