@@ -17,19 +17,19 @@ export default function ContactSection({ onOpenResume }) {
   };
 
   return (
-    <footer id="contact" className="bg-[#060910] py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <footer id="contact" className="bg-[#060910] py-14">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="rounded-2xl border border-slate-800 bg-[#0B111C] p-6 sm:p-8">
           <div className="grid gap-8 md:grid-cols-12 md:items-center">
             <div className="md:col-span-7">
               <div className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
                 Contact
               </div>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                Open to AI Research Engineer, ML Systems &amp; Software Engineering Roles
+              <h2 className="mt-2 text-2xl font-bold text-white">
+                Get in touch
               </h2>
-              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
-                Interested in roles building model evaluations, training infrastructure, CUDA/inference kernels, and high-reliability AI systems.
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-300">
+                Open to AI Research Engineer, ML Systems, and Software Engineering roles.
               </p>
             </div>
 
@@ -91,15 +91,15 @@ export default function ContactSection({ onOpenResume }) {
                   onClick={onOpenResume}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20 cursor-pointer"
                 >
-                  Open Printable Resume
+                  Resume
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 text-xs text-slate-500 sm:flex-row">
-          <div>© {new Date().getFullYear()} {PROFILE.name}. Static React + Vite build hosted on GitHub Pages.</div>
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-xs text-slate-500 sm:flex-row">
+          <div>© {new Date().getFullYear()} {PROFILE.name}</div>
           <div className="font-mono">jordankrich.github.io</div>
         </div>
       </div>

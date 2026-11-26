@@ -2,25 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import ResearchSection from './components/ResearchSection';
-import ProjectsSection from './components/ProjectsSection';
-import MethodologySection from './components/MethodologySection';
+import WorkSection from './components/WorkSection';
 import ExperienceSection from './components/ExperienceSection';
 import ContactSection from './components/ContactSection';
 import ResumeModal from './components/ResumeModal';
 
 export default function App() {
-  const [activeTrackId, setActiveTrackId] = useState('frontier-lab');
+  const [activeArea, setActiveArea] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [lightboxFigure, setLightboxFigure] = useState(null);
 
   useEffect(() => {
     const syncFromHash = () => {
-      const h = window.location.hash;
-      if (h === '#resume') {
+      if (window.location.hash === '#resume') {
         setResumeOpen(true);
-      } else if (h.startsWith('#research=')) {
-        setActiveTrackId(h.replace('#research=', ''));
       }
     };
     syncFromHash();
@@ -31,17 +26,18 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setResumeOpen(false);
-        setLightboxFigure(null);
+        if (lightboxFigure) {
+          setLightboxFigure(null);
+        } else if (activeArea) {
+          setActiveArea(null);
+        } else {
+          setResumeOpen(false);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  const handleSelectTrack = (id) => {
-    setActiveTrackId(id);
-  };
+  }, [activeArea, lightboxFigure]);
 
   return (
     <div className="min-h-screen bg-[#070B12] text-slate-100">
@@ -49,13 +45,12 @@ export default function App() {
         <Navbar onOpenResume={() => setResumeOpen(true)} />
         <main>
           <HeroSection onOpenResume={() => setResumeOpen(true)} />
-          <ResearchSection
-            activeTrackId={activeTrackId}
-            onSelectTrack={handleSelectTrack}
+          <WorkSection
+            activeArea={activeArea}
+            onOpenArea={(area) => setActiveArea(area)}
+            onCloseArea={() => setActiveArea(null)}
             onOpenFigure={(fig) => setLightboxFigure(fig)}
           />
-          <ProjectsSection />
-          <MethodologySection />
           <ExperienceSection />
         </main>
         <ContactSection onOpenResume={() => setResumeOpen(true)} />
@@ -65,7 +60,7 @@ export default function App() {
 
       {lightboxFigure && (
         <div
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="no-print fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxFigure(null)}

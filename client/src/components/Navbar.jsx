@@ -5,9 +5,7 @@ import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 const NAV_LINKS = [
   { href: '#overview', label: 'Overview' },
-  { href: '#research', label: 'Research' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#methodology', label: 'Methodology' },
+  { href: '#work', label: 'Selected Work' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -17,7 +15,7 @@ export default function Navbar({ onOpenResume }) {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B12]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a
           href="#overview"
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-100 hover:text-cyan-300 transition-colors"
