@@ -2,7 +2,6 @@ import portraitImg from '../assets/jordan-richardson.jpg';
 import figPhase10Isolation from '../assets/fig-phase10-isolation.png';
 import figPhase10Systems from '../assets/fig-phase10-systems.png';
 import figBridge7Continual from '../assets/fig-bridge7-continual.png';
-import figPhase5Fp8 from '../assets/fig-phase5-fp8.png';
 
 export const PROFILE = {
   name: 'Jordan Richardson',
@@ -10,7 +9,7 @@ export const PROFILE = {
   headline:
     'Building practical AI systems, custom GPU tooling, and production software.',
   bio:
-    'Software Engineer at Steel Technologies and independent ML builder running a dual RTX 5060 Ti local lab. My work spans pretraining optimization, continual learning, custom CUDA kernels, multimodal VLM fine-tuning, and shipping enterprise and consumer software.',
+    'Software Engineer at Steel Technologies and independent AI builder. I am especially interested in faster model training, continual learning without forgetting, GPU performance tooling, multimodal evaluation, and shipping reliable end-to-end software.',
   location: 'Mount Washington, KY',
   email: 'jordanrichardson36@gmail.com',
   phone: '502-936-4548',
@@ -22,21 +21,21 @@ export const PROFILE = {
 export const WORK_AREAS = [
   {
     id: 'pretraining-continual-lab',
-    tag: 'AI Research Lab',
+    tag: 'AI Research & Evals',
     title: 'LLM Pretraining Efficiency & Continual Learning',
     summary:
-      'Multi-phase local lab on Dual RTX 5060 Ti GPUs investigating faster optimizer/attention architectures and teaching models new facts permanently without catastrophic forgetting or the Reversal Curse.',
+      'Independent multi-phase experiments exploring faster optimizer/attention architectures and teaching language models new facts permanently without catastrophic forgetting or the Reversal Curse.',
     keyTakeaway:
-      'Combined distributed Muon, Blackwell FP8 + torch.compile, and bidirectional declarative training to speed up pretraining and boost closed-book factual recall while isolating what fails under strict multi-seed tests.',
+      'Combined distributed Muon, FP8 + torch.compile, and bidirectional declarative training to speed up pretraining and improve closed-book factual recall while ruling out methods that fail multi-seed checks.',
     stack: ['PyTorch 2.11', 'Triton 3.6', 'torchao FP8', 'torch.compile', 'Sync-DP / FSDP / DiLoCo'],
     details: {
       overview:
-        'Built an end-to-end experimental engine across 10 research phases over a 500M-token zero-wraparound FineWeb-Edu dataset and continual learning benchmarks (Natural Questions, TOFU, WikiText-2). Every change is gated on numerical parity and equal wall-clock time.',
+        'Built an end-to-end experimental pipeline across 10 research phases on FineWeb-Edu and continual-learning benchmarks (Natural Questions, TOFU, WikiText-2), gating every change on numerical parity and equal wall-clock time.',
       highlights: [
         'Distributed Sharded Muon: Sharded Newton-Schulz orthogonalization across 2 GPUs via dist.all_gather_into_tensor with 0.000e+00 10-step weight parity and +10.7%–15.8% throughput gains.',
         'Attention & Memory Isolation: Verified Child-Attn (Offset-V + cuDNN log Z + v0 residual) boosts 2,048-probe associative KV recall by 3.90×–4.77× in a controlled 120M-token 2×2 grid.',
         'Continual Consolidation (Bridge 7 & C3c): Bidirectional declarative rewriting (V2_reverse + V5_predicative, zero Q/A templates) lifted closed-book NQ accuracy +74.5% inside a 50/50 FineWeb-Edu stream; gentle elastic KL maintained 97.7%–100% forward and 100% reverse recall across 128 sequential facts.',
-        'Scientific Falsification & Audits: Pre-registered 5-seed testing (Track 10D) rejected 12×2 depth looping for losing 5/5 KV seeds and costing 1.43× time; Track 10B tuned 1.03B ZeRO-2 FSDP (8.79k tok/s) to replace an unoptimized baseline.',
+        'Empirical Falsification & Audits: Pre-registered 5-seed testing (Track 10D) rejected 12×2 depth looping for losing 5/5 KV seeds and costing 1.43× time; Track 10B tuned 1.03B ZeRO-2 FSDP (8.79k tok/s) against a verified baseline.',
       ],
       figures: [
         {
@@ -57,27 +56,22 @@ export const WORK_AREAS = [
   {
     id: 'cuda-model-compression',
     tag: 'CUDA & Inference',
-    title: 'Custom Blackwell CUDA Kernels & 12B–27B Compression',
+    title: 'Custom CUDA Kernels & Large-Model Compression',
     summary:
-      'Native CUDA C++ microkernels, PTX tiled cross-entropy, and layer-wise SVD / byte-vocabulary compression engineered to train and run large models inside 16 GB consumer VRAM.',
+      'Native CUDA C++ microkernels, PTX tiled cross-entropy, and layer-wise SVD / byte-vocabulary compression designed to train and run 12B–27B models smoothly within tight GPU memory budgets.',
     keyTakeaway:
-      'Eliminated memory bottlenecks across training and inference—speeding up DeltaNet scans 72.88×, halving 125M training VRAM, and running compressed Gemma 4 12B & Qwen 3.8 27B locally.',
-    stack: ['CUDA C++', 'PTX Assembly', 'nvcc (sm_120)', 'llama.cpp / GGUF', 'SVD & Haar Wavelets'],
+      'Eliminated memory-bandwidth and VRAM bottlenecks—accelerating recurrent DeltaNet scans 72.88×, halving 125M training VRAM, and running compressed Gemma 4 12B & Qwen 3.8 27B locally.',
+    stack: ['CUDA C++', 'PTX Assembly', 'nvcc', 'llama.cpp / GGUF', 'SVD & Haar Wavelets'],
     details: {
       overview:
-        'Targeted DRAM roundtrips, static shared-memory caps, and large-vocabulary logit allocations across both PyTorch training loops and llama.cpp local GGUF inference.',
+        'Targeted DRAM roundtrips, shared-memory limits, and large-vocabulary logit allocations across both PyTorch training loops and llama.cpp local GGUF inference.',
       highlights: [
         'Three Native CUDA Microkernels (ctypes dispatch): deltanet_warp_scan.cu (74.2 KB dynamic SMEM double-buffered scan, 72.88× speedup at 0.3333 ms, 0.99999994 cosine), cortical_block_gather.cu (3.99×, 128B coalesced sparse SwiGLU), and fused_layernorm_probe.cu (2.99×).',
-        'Blackwell PTX-FP8 & Chunked Cross-Entropy: ChunkedLinearPTXCE avoids [N, V] logit/softmax materialization (0.000001 loss diff), cutting 125M B=16 VRAM from 17.3 → 8.7 GiB for 3.48× throughput.',
+        'FP8 & Chunked Cross-Entropy: ChunkedLinearPTXCE avoids [N, V] logit/softmax materialization (0.000001 loss diff), cutting 125M B=16 VRAM from 17.3 → 8.7 GiB for 3.48× throughput.',
         'Gemma 4 12B Sensitivity Map & Alt-SVD: Mapped all 48 layers, identifying Layer 8 (thought-tag routing) and Layer 10 (turn boundary) as critical anchors; shipped Gemma4-12B-L4-6-alt-r512.gguf (7.28 GB) at 208–406 tok/s prompt eval and 41.4 tok/s decode with zero reasoning degradation.',
         'CBC Zero-Vocab & Qwen 3.8 27B: Replaced a 1.006B-param embedding table via byte-contextualization (1,920 MB → 2.62 MB, 99.86% cut) and designed Qwen 3.8 27B hybrid SSM-Attention compression (Wavelet Haar KV + speculative tree DAGs).',
       ],
-      figures: [
-        {
-          src: figPhase5Fp8,
-          caption: 'Blackwell FP8 + Triton 3.6 + torch.compile progression at 162M (8.97× FWE / 12.49× OOD vs Windows AdamW).',
-        },
-      ],
+      figures: [],
     },
   },
   {
@@ -85,9 +79,9 @@ export const WORK_AREAS = [
     tag: 'Multimodal & Local AI',
     title: 'Typst VLM Fine-Tuning & Multi-GPU Local AI Workbench',
     summary:
-      'Fine-tuning open-weights vision-language models (Qwen3-VL) to synthesize compilable Typst documents from images, plus a LAN-accessible multi-GPU voice, vision, and image workstation.',
+      'Fine-tuning open-weights vision-language models (Qwen3-VL) to synthesize compilable Typst documents from images, alongside a self-hosted voice, vision, and image workstation.',
     keyTakeaway:
-      'Evaluated compiled VLM document outputs against ground-truth files on held-out sets while building practical local voice/vision assistants on home GPU hardware.',
+      'Evaluated compiled VLM document outputs against ground-truth files on held-out sets while building low-latency local voice and vision assistants.',
     stack: ['Qwen3-VL (4B/8B)', 'Unsloth & QLoRA', 'Typst CLI', 'llama.cpp', 'Kokoro / Coqui XTTS'],
     details: {
       overview:
@@ -95,7 +89,7 @@ export const WORK_AREAS = [
       highlights: [
         'Typst Document Engine Evaluation: Fine-tuned Qwen3-VL-4B and 8B-Instruct with Unsloth + QLoRA across 1,000+ Typst source, PDF, and image sets (plus a 799-template validation suite with 0 compile failures), evaluating compiled outputs against originals on a 200-file held-out split.',
         'Phase A→B Knowledge Transfer Fix: Resolved an isolated adapter gap by mixing text-only Typst syntax samples directly into the vision fine-tuning mixture.',
-        'Home AI Assistant & Local Workbench: Built a personal voice/vision assistant (Qwen3-VL-4B + Coqui XTTS, wake commands, custom excitement algorithm) and a Windows dual-GPU server routing llama.cpp chat, Diffusers pipelines, Kokoro v1.0 TTS, and ephemeral LAN mobile camera frames.',
+        'Home AI Assistant & Local Workbench: Built a personal voice/vision assistant (Qwen3-VL-4B + Coqui XTTS, wake commands, custom excitement algorithm) and a multi-GPU local server routing llama.cpp chat, Diffusers pipelines, Kokoro v1.0 TTS, and ephemeral LAN mobile camera frames.',
       ],
       figures: [],
     },
@@ -232,10 +226,10 @@ export const UPDATED_RESUME = {
     meta: 'Mount Washington, KY  •  502-936-4548  •  jordanrichardson36@gmail.com  •  jordankrich.github.io  •  github.com/JordanKRich',
   },
   summary:
-    'Software & Applied AI Engineer spanning frontier ML systems (custom Blackwell CUDA/PTX kernels, distributed pretraining, continual learning, VLM fine-tuning/evaluation) and production enterprise infrastructure (~40 Docker containers, XML document engines, industrial middleware).',
+    'Software & Applied AI Engineer spanning ML systems (custom CUDA/PTX kernels, distributed pretraining, continual learning, VLM fine-tuning/evaluation) and production enterprise infrastructure (~40 Docker containers, XML document engines, industrial middleware).',
   researchHighlights: [
     {
-      title: 'Local ML & Pretraining Lab (Dual RTX 5060 Ti, PyTorch 2.11, Triton 3.6, FP8)',
+      title: 'Applied ML & Pretraining Research (PyTorch 2.11, Triton 3.6, FP8, Multi-GPU)',
       bullets: [
         'Implemented 2-GPU Sharded Newton-Schulz Muon (0.000e+00 10-step diff, +10.7%–15.8% speedup) and isolated Child-Attn architectures boosting 2,048-probe associative KV recall 3.90×–4.77×.',
         'Validated continual weight consolidation (Bridge 7 +74.5% closed-book NQ recall; C3c 97.7%–100% recall across 128 facts) and pre-registered 5-seed ablation verdicts.',

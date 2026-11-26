@@ -74,7 +74,7 @@ export default function HeroSection({ onOpenResume }) {
               </div>
               <div className="mt-2.5 flex items-center justify-between text-xs text-slate-300">
                 <span className="font-semibold text-white">{PROFILE.name}</span>
-                <span className="font-mono text-[11px] text-teal-200/90">Dual 5060 Ti Lab</span>
+                <span className="font-mono text-[11px] text-teal-200/90">Applied AI &amp; Systems</span>
               </div>
             </div>
           </div>
