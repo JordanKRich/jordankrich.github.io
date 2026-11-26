@@ -40,7 +40,7 @@ export default function App() {
   }, [activeArea, lightboxFigure]);
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-slate-100">
+    <div className="min-h-screen bg-[#F6F7F9] text-slate-900">
       <div className={resumeOpen ? 'no-print' : ''}>
         <Navbar onOpenResume={() => setResumeOpen(true)} />
         <main>
@@ -60,27 +60,27 @@ export default function App() {
 
       {lightboxFigure && (
         <div
-          className="no-print fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="no-print fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxFigure(null)}
         >
           <div
-            className="relative max-h-[92vh] max-w-5xl overflow-hidden rounded-2xl border border-slate-700 bg-[#0B111C]"
+            className="relative max-h-[92vh] max-w-5xl overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2.5">
-              <p className="text-xs text-slate-300">{lightboxFigure.caption}</p>
+            <div className="flex items-center justify-between border-b border-slate-200 bg-[#F6F7F9] px-4 py-2.5">
+              <p className="text-xs font-medium text-slate-700">{lightboxFigure.caption}</p>
               <button
                 type="button"
                 onClick={() => setLightboxFigure(null)}
                 aria-label="Close figure preview"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:text-white cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-600 hover:text-slate-900 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="max-h-[82vh] overflow-auto bg-white p-2">
+            <div className="max-h-[82vh] overflow-auto bg-white p-3">
               <img
                 src={lightboxFigure.src}
                 alt={lightboxFigure.caption}
