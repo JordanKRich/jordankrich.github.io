@@ -5,8 +5,8 @@ import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 const NAV_LINKS = [
   { href: '#overview', label: 'Overview' },
-  { href: '#work', label: 'Selected Work' },
   { href: '#experience', label: 'Experience' },
+  { href: '#project', label: 'Project' },
   { href: '#contact', label: 'Contact' },
 ];
 

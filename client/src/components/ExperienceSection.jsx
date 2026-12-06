@@ -3,7 +3,7 @@ import { EDUCATION, EXPERIENCE, SKILL_GROUPS } from '../data/portfolioData';
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="bg-[#F6F7F9] border-b border-slate-200 py-14 sm:py-20">
+    <section id="experience" className="bg-white border-b border-slate-200 py-14 sm:py-20">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="grid gap-10 md:grid-cols-12 md:items-start">
           <div className="md:col-span-7">
@@ -41,7 +41,7 @@ export default function ExperienceSection() {
             <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-7">
               <div>
                 <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1B5E7A]">
-                  Technical Stack
+                  Skills
                 </div>
                 <div className="mt-4 space-y-4">
                   {SKILL_GROUPS.map((group) => (

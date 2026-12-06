@@ -28,10 +28,10 @@ export default function HeroSection({ onOpenResume }) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#work"
+                href="#experience"
                 className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-[#132938] hover:bg-slate-100 transition-colors"
               >
-                Selected Work
+                Experience
                 <ArrowDownRight className="h-4 w-4" />
               </a>
               <button
@@ -74,7 +74,7 @@ export default function HeroSection({ onOpenResume }) {
               </div>
               <div className="mt-2.5 flex items-center justify-between text-xs text-slate-300">
                 <span className="font-semibold text-white">{PROFILE.name}</span>
-                <span className="font-mono text-[11px] text-teal-200/90">Applied AI &amp; Systems</span>
+                <span className="font-mono text-[11px] text-teal-200/90">Software Engineer</span>
               </div>
             </div>
           </div>

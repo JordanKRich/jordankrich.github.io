@@ -59,24 +59,6 @@ export default function ResumeModal({ open, onClose }) {
 
           <div className="mt-4">
             <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
-              Selected AI &amp; ML Systems Work
-            </h3>
-            <div className="mt-2 space-y-2.5">
-              {UPDATED_RESUME.researchHighlights.map((item) => (
-                <div key={item.title}>
-                  <div className="text-xs font-bold text-slate-900">{item.title}</div>
-                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11px] leading-snug text-slate-700">
-                    {item.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
               Professional Experience
             </h3>
             <div className="mt-2 space-y-2.5">
@@ -98,6 +80,22 @@ export default function ResumeModal({ open, onClose }) {
             </div>
           </div>
 
+          <div className="mt-4">
+            <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
+              Featured Project
+            </h3>
+            <div className="mt-2">
+              <div className="text-xs font-bold text-slate-900">
+                {UPDATED_RESUME.featuredProject.title}
+              </div>
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11px] leading-snug text-slate-700">
+                {UPDATED_RESUME.featuredProject.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
@@ -115,7 +113,7 @@ export default function ResumeModal({ open, onClose }) {
 
             <div>
               <h3 className="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-[#132938]">
-                Education &amp; Additional Projects
+                Education
               </h3>
               <div className="mt-1.5 space-y-1 text-[11px] text-slate-700">
                 {EDUCATION.map((edu) => (
@@ -124,14 +122,6 @@ export default function ResumeModal({ open, onClose }) {
                     {edu.year})
                   </div>
                 ))}
-                <div className="pt-1">
-                  <span className="font-semibold text-slate-900">Cloud Expedition (iOS): </span>
-                  Unity 3D flight game shipped to TestFlight with automated UI &amp; physics audits.
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-900">AutoLead &amp; Local AI Workbench: </span>
-                  Next.js 16 / Drizzle SaaS app; multi-GPU llama.cpp + diffusion + Kokoro/Coqui voice agent.
-                </div>
               </div>
             </div>
           </div>

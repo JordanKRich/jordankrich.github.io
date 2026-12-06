@@ -1,103 +1,62 @@
 import React from 'react';
 import { ArrowUpRight, CheckCircle2, Expand, X } from 'lucide-react';
-import { ADDITIONAL_PROJECTS, PRINCIPLES, WORK_AREAS } from '../data/portfolioData';
+import { FEATURED_PROJECT } from '../data/portfolioData';
 
 export default function WorkSection({ activeArea, onOpenArea, onCloseArea, onOpenFigure }) {
   return (
-    <section id="work" className="bg-white border-b border-slate-200 py-14 sm:py-20">
+    <section id="project" className="bg-[#F6F7F9] border-b border-slate-200 py-14 sm:py-20">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
-          <div>
-            <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1B5E7A]">
-              Selected Work
-            </div>
-            <h2 className="font-serif-display mt-1.5 text-3xl font-medium tracking-tight text-[#132938]">
-              Research, Systems &amp; Shipped Software
-            </h2>
-          </div>
-          <p className="max-w-sm text-xs leading-relaxed text-slate-500">
-            Four core areas with high-level outcomes upfront. Open any entry for methodology, metrics, and figures.
-          </p>
-        </div>
-
-        <div className="divide-y divide-slate-200">
-          {WORK_AREAS.map((area, index) => (
-            <article key={area.id} className="py-8 sm:py-10">
-              <div className="grid gap-6 md:grid-cols-12 md:items-start">
-                <div className="md:col-span-4">
-                  <div className="flex items-center gap-2.5 font-mono text-xs">
-                    <span className="font-bold text-[#132938]">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-slate-300">/</span>
-                    <span className="uppercase tracking-wider text-[#1B5E7A]">{area.tag}</span>
-                  </div>
-                  <h3 className="mt-2 text-xl font-bold tracking-tight text-slate-900">
-                    {area.title}
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {area.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-slate-200 bg-[#F6F7F9] px-2 py-0.5 font-mono text-[11px] text-slate-600"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="md:col-span-8">
-                  <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    {area.summary}
-                  </p>
-
-                  <div className="mt-4 border-l-2 border-[#1B5E7A] bg-[#F6F7F9] py-2.5 pl-4 pr-3 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                    <span className="font-semibold text-[#132938]">Key Outcome: </span>
-                    {area.keyTakeaway}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenArea(area)}
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#132938] hover:border-[#132938] hover:bg-[#F6F7F9] transition-colors cursor-pointer"
-                  >
-                    Read technical details
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#1B5E7A]" />
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-4 border-t border-slate-200 pt-8">
+        <div className="border-b border-slate-200 pb-6">
           <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1B5E7A]">
-            Engineering Approach
+            Featured Project
           </div>
-          <div className="mt-4 grid gap-5 sm:grid-cols-3">
-            {PRINCIPLES.map((p) => (
-              <div key={p.title} className="border-l-2 border-slate-200 pl-3.5">
-                <div className="text-sm font-semibold text-[#132938]">{p.title}</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{p.detail}</p>
-              </div>
-            ))}
-          </div>
+          <h2 className="font-serif-display mt-1.5 text-3xl font-medium tracking-tight text-[#132938]">
+            Independent AI Work
+          </h2>
         </div>
 
-        <div className="mt-8 border-t border-slate-200 pt-8">
-          <div className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Earlier &amp; Supporting Projects
-          </div>
-          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ADDITIONAL_PROJECTS.map((item) => (
-              <div key={item.title} className="border-l border-slate-200 pl-3.5">
-                <div className="text-sm font-semibold text-slate-900">{item.title}</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+        <article className="mt-8 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+          <div className="grid gap-6 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-4">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#1B5E7A]">
+                {FEATURED_PROJECT.tag}
               </div>
-            ))}
+              <h3 className="mt-2 text-xl font-bold tracking-tight text-slate-900">
+                {FEATURED_PROJECT.title}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {FEATURED_PROJECT.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-slate-200 bg-[#F6F7F9] px-2 py-0.5 font-mono text-[11px] text-slate-600"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="md:col-span-8">
+              <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                {FEATURED_PROJECT.summary}
+              </p>
+
+              <div className="mt-4 border-l-2 border-[#1B5E7A] bg-[#F6F7F9] py-2.5 pl-4 pr-3 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                <span className="font-semibold text-[#132938]">Highlights: </span>
+                {FEATURED_PROJECT.keyTakeaway}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onOpenArea(FEATURED_PROJECT)}
+                className="mt-5 inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#132938] hover:border-[#132938] hover:bg-[#F6F7F9] transition-colors cursor-pointer"
+              >
+                View benchmark details &amp; charts
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#1B5E7A]" />
+              </button>
+            </div>
           </div>
-        </div>
+        </article>
       </div>
 
       {activeArea && (
@@ -134,7 +93,7 @@ export default function WorkSection({ activeArea, onOpenArea, onCloseArea, onOpe
 
               <div>
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Technical Details &amp; Verified Outcomes
+                  Details &amp; Benchmark Results
                 </h4>
                 <ul className="mt-3 space-y-2.5">
                   {activeArea.details.highlights.map((item) => (

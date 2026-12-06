@@ -28,7 +28,7 @@ export default function ContactSection({ onOpenResume }) {
               Get in touch
             </h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
-              Open to AI Research Engineer, ML Systems, and Software Engineering opportunities.
+              Happy to connect about software engineering or AI side projects.
             </p>
           </div>
 

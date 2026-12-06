@@ -45,13 +45,13 @@ export default function App() {
         <Navbar onOpenResume={() => setResumeOpen(true)} />
         <main>
           <HeroSection onOpenResume={() => setResumeOpen(true)} />
+          <ExperienceSection />
           <WorkSection
             activeArea={activeArea}
             onOpenArea={(area) => setActiveArea(area)}
             onCloseArea={() => setActiveArea(null)}
             onOpenFigure={(fig) => setLightboxFigure(fig)}
           />
-          <ExperienceSection />
         </main>
         <ContactSection onOpenResume={() => setResumeOpen(true)} />
       </div>
